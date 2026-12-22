@@ -20,7 +20,7 @@
   v3.style.position = v3.style.position || 'relative';
   v3.prepend(box);
   const st = document.createElement('style');
-  st.textContent = '#phv .cesium-viewer-bottom{top:0;bottom:auto;left:0;right:0;padding:6px 10px 14px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#phv .cesium-viewer-bottom *{color:rgba(255,255,255,.92)!important;font-size:10.5px!important}#phv .cesium-credit-logoContainer{display:none!important}#phv .cesium-credit-textContainer{display:inline!important}#phv .cesium-credit-expand-link{display:none!important}#phv .cesium-credit-lightbox-overlay{display:none!important}';
+  st.textContent = '#phv .cesium-viewer-bottom{top:0!important;bottom:auto!important;height:auto!important;max-height:34px;left:0;right:0;padding:6px 10px 14px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#phv .cesium-viewer-bottom *{color:rgba(255,255,255,.92)!important;font-size:10.5px!important}#phv .cesium-credit-logoContainer{display:none!important}#phv .cesium-credit-textContainer{display:inline!important}#phv .cesium-credit-expand-link{display:none!important}#phv .cesium-credit-lightbox-overlay{display:none!important}';
   document.head.appendChild(st);
   const vb = v3.querySelector('.vizbar');
   if (vb) vb.style.zIndex = '3';
