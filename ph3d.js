@@ -20,7 +20,7 @@
   v3.style.position = v3.style.position || 'relative';
   v3.prepend(box);
   const st = document.createElement('style');
-  st.textContent = '#phv .cesium-viewer-bottom{top:8px;bottom:auto;left:8px;right:8px;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px;color:#222}#phv .cesium-viewer-bottom *{color:#222}#phv .cesium-credit-logoContainer img{max-height:18px}';
+  st.textContent = '#phv .cesium-viewer-bottom{top:0;bottom:auto;left:0;right:0;padding:6px 10px 14px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#phv .cesium-viewer-bottom *{color:rgba(255,255,255,.92)!important;font-size:10.5px!important}#phv .cesium-credit-logoContainer{display:none!important}#phv .cesium-credit-textContainer{display:inline!important}#phv .cesium-credit-expand-link{display:none!important}#phv .cesium-credit-lightbox-overlay{display:none!important}';
   document.head.appendChild(st);
   const vb = v3.querySelector('.vizbar');
   if (vb) vb.style.zIndex = '3';
@@ -94,15 +94,20 @@
       sceneModePicker: false, navigationHelpButton: false, animation: false, timeline: false,
       fullscreenButton: false, infoBox: false, selectionIndicator: false
     });
-    viewer.scene.skyAtmosphere.show = true;
-    viewer.scene.backgroundColor = C.Color.fromCssColorString('#dfe6ee');
+    viewer.scene.skyAtmosphere.show = false;
+    viewer.scene.fog.enabled = false;
+    if (viewer.scene.skyBox) viewer.scene.skyBox.show = false;
+    viewer.scene.highDynamicRange = false;
+    viewer.scene.postProcessStages.fxaa.enabled = true;
+    viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, 2);
+    viewer.scene.backgroundColor = C.Color.fromCssColorString('#cfdbe6');
     tiles = await C.Cesium3DTileset.fromUrl('https://tile.googleapis.com/v1/3dtiles/root.json?key=' + KEY, { showCreditsOnScreen: true });
     viewer.scene.primitives.add(tiles);
     tiles.tileFailed.addEventListener(() => { if (++fails > 25) fail('too many tile errors'); });
     viewer.scene.preRender.addEventListener(() => {
       if (!target || !spinning || plan || !on) return;
       heading += 0.0022;
-      viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.62, range));
+      viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.42, range));
     });
     const h = new C.ScreenSpaceEventHandler(viewer.scene.canvas);
     const stop = () => { if (spinning) { spinning = false; if (spinBtn) spinBtn.textContent = 'Rotate'; } };
@@ -119,12 +124,12 @@
     if (cur !== d || failed) return;
     const C = window.Cesium;
     const sz = Math.sqrt(d.bsf || d.lot || 6000);
-    range = Math.min(240, Math.max(110, sz * 1.1 + (d.stories || 1) * 10));
+    range = Math.min(210, Math.max(95, sz * 0.95 + (d.stories || 1) * 9));
     heading = 0.6;
     spinning = !RM;
     let p = C.Cartesian3.fromDegrees(d.lng, d.lat, 30);
     target = p;
-    viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.62, range));
+    viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.42, range));
     if (pin) viewer.entities.remove(pin);
     pin = viewer.entities.add({ position: p, point: { pixelSize: 12, color: C.Color.fromCssColorString('#1240e0'), outlineColor: C.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY } });
     syncUI();
@@ -135,7 +140,7 @@
       const c = C.Cartographic.fromCartesian(out[0]);
       target = C.Cartesian3.fromRadians(c.longitude, c.latitude, c.height);
       pin.position = C.Cartesian3.fromRadians(c.longitude, c.latitude, c.height + 4);
-      if (!spinning) viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.62, range));
+      if (!spinning) viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.42, range));
     } catch (e) {}
   }
 
