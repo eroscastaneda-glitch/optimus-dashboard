@@ -20,7 +20,7 @@
   v3.style.position = v3.style.position || 'relative';
   v3.prepend(box);
   const st = document.createElement('style');
-  st.textContent = '#phv .cesium-widget-credits{top:8px;bottom:auto;left:8px;right:auto;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px;color:#222;max-width:calc(100% - 16px)}#phv .cesium-credit-logoContainer img{max-height:18px}';
+  st.textContent = '#phv .cesium-viewer-bottom{top:8px;bottom:auto;left:8px;right:8px;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px;color:#222}#phv .cesium-viewer-bottom *{color:#222}#phv .cesium-credit-logoContainer img{max-height:18px}';
   document.head.appendChild(st);
   const vb = v3.querySelector('.vizbar');
   if (vb) vb.style.zIndex = '3';
@@ -118,8 +118,8 @@
     } catch (e) { fail(e.message); return; }
     if (cur !== d || failed) return;
     const C = window.Cesium;
-    const sz = Math.sqrt(Math.max(d.bsf || 4000, d.lot || 4000));
-    range = Math.min(300, Math.max(130, sz * 1.3 + (d.stories || 1) * 12));
+    const sz = Math.sqrt(d.bsf || d.lot || 6000);
+    range = Math.min(240, Math.max(110, sz * 1.1 + (d.stories || 1) * 10));
     heading = 0.6;
     spinning = !RM;
     let p = C.Cartesian3.fromDegrees(d.lng, d.lat, 30);
