@@ -19,6 +19,9 @@
   box.style.cssText = 'position:absolute;inset:0;z-index:2;display:none;background:#dfe6ee;border-radius:inherit;overflow:hidden';
   v3.style.position = v3.style.position || 'relative';
   v3.prepend(box);
+  const st = document.createElement('style');
+  st.textContent = '#phv .cesium-widget-credits{top:8px;bottom:auto;left:8px;right:auto;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px;color:#222;max-width:calc(100% - 16px)}#phv .cesium-credit-logoContainer img{max-height:18px}';
+  document.head.appendChild(st);
   const vb = v3.querySelector('.vizbar');
   if (vb) vb.style.zIndex = '3';
   const msg = document.createElement('div');
@@ -99,7 +102,7 @@
     viewer.scene.preRender.addEventListener(() => {
       if (!target || !spinning || plan || !on) return;
       heading += 0.0022;
-      viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.5, range));
+      viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.62, range));
     });
     const h = new C.ScreenSpaceEventHandler(viewer.scene.canvas);
     const stop = () => { if (spinning) { spinning = false; if (spinBtn) spinBtn.textContent = 'Rotate'; } };
@@ -116,12 +119,12 @@
     if (cur !== d || failed) return;
     const C = window.Cesium;
     const sz = Math.sqrt(Math.max(d.bsf || 4000, d.lot || 4000));
-    range = Math.min(420, Math.max(150, sz * 2.1 + (d.stories || 1) * 10));
+    range = Math.min(300, Math.max(130, sz * 1.3 + (d.stories || 1) * 12));
     heading = 0.6;
     spinning = !RM;
     let p = C.Cartesian3.fromDegrees(d.lng, d.lat, 30);
     target = p;
-    viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.5, range));
+    viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.62, range));
     if (pin) viewer.entities.remove(pin);
     pin = viewer.entities.add({ position: p, point: { pixelSize: 12, color: C.Color.fromCssColorString('#1240e0'), outlineColor: C.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Number.POSITIVE_INFINITY } });
     syncUI();
@@ -132,7 +135,7 @@
       const c = C.Cartographic.fromCartesian(out[0]);
       target = C.Cartesian3.fromRadians(c.longitude, c.latitude, c.height);
       pin.position = C.Cartesian3.fromRadians(c.longitude, c.latitude, c.height + 4);
-      if (!spinning) viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.5, range));
+      if (!spinning) viewer.camera.lookAt(target, new C.HeadingPitchRange(heading, -0.62, range));
     } catch (e) {}
   }
 
